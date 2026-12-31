@@ -1,0 +1,35 @@
+name: Publish caixukun site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-caixukun.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download and unpack
+        run: |
+          set -e
+          curl -fL --retry 3 -A "Mozilla/5.0" -e "https://qu.ax/DFKdw" -o site.zip "https://qu.ax/x/DFKdw.zip"
+          rm -rf site_pkg caixukun
+          mkdir site_pkg caixukun
+          unzip -q site.zip -d site_pkg
+          cp site_pkg/caixukun-universe.html caixukun/index.html
+          cp -r site_pkg/assets caixukun/assets
+          ls -la caixukun | head -10
+      - name: Commit site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add caixukun
+          git diff --cached --quiet || git commit -m "Publish 蔡徐坤 · KUNIVERSE"
+          git push
