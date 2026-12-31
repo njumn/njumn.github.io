@@ -20,17 +20,17 @@ jobs:
         run: |
           set -e
           curl -fL --retry 3 -A "Mozilla/5.0" -e "https://qu.ax/KX1l8" -o site.zip "https://qu.ax/x/KX1l8.zip"
-          rm -rf site_pkg
-          mkdir site_pkg
+          rm -rf site_pkg muzhicheng
+          mkdir -p site_pkg muzhicheng
           unzip -q site.zip -d site_pkg
-          rm -rf assets
-          cp -r site_pkg/assets ./assets
-          cp site_pkg/muzhicheng-universe.html ./index.html
+          cp -r site_pkg/assets muzhicheng/assets
+          cp site_pkg/muzhicheng-universe.html muzhicheng/index.html
+          git rm -r -q --ignore-unmatch assets
           ls -la | head -20
       - name: Commit site
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html assets
-          git diff --cached --quiet || git commit -m "Publish 穆祉丞 · 局部宇宙"
+          git add muzhicheng
+          git diff --cached --quiet || git commit -m "Publish 穆祉丞 · 局部宇宙 → /muzhicheng/"
           git push
