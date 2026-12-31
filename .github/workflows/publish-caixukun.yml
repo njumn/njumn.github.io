@@ -19,7 +19,7 @@ jobs:
       - name: Download and unpack
         run: |
           set -e
-          curl -fL --retry 3 -A "Mozilla/5.0" -e "https://qu.ax/DFKdw" -o site.zip "https://qu.ax/x/DFKdw.zip"
+          curl -fL --retry 3 -A "Mozilla/5.0" -e "https://qu.ax/ob6zp" -o site.zip "https://qu.ax/x/ob6zp.zip"
           rm -rf site_pkg caixukun
           mkdir site_pkg caixukun
           unzip -q site.zip -d site_pkg
