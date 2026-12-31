@@ -1089,14 +1089,83 @@ body.lb-lock{overflow:hidden}
   .cursor-glow{display:none}
 }
 
+/* ============================================================
+   20. KUN 风格精修 —— 黑曜石 × 香槟金 · 高定编辑感
+   ============================================================ */
+/* 品牌字标：本名 + KUNIVERSE，副标接上 2026 巡演概念 THE DEADMAN ERA */
+.brand{white-space:nowrap}
+.brand-line{display:inline-flex;align-items:baseline;gap:6px}
+.brand-line em{font-family:var(--en);font-style:normal;font-weight:600;font-size:12.5px;letter-spacing:.18em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-txt small{color:var(--peach);opacity:.78;letter-spacing:.24em}
+.brand-mark{position:relative;background:radial-gradient(circle at 32% 28%,#FFF1C9 0%,#F0BE58 46%,#B8862F 100%);box-shadow:0 0 0 1px rgba(255,232,178,.55),0 0 0 4px rgba(240,190,88,.10),0 8px 22px rgba(0,0,0,.55)}
+.brand-mark::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(27,19,7,.32);pointer-events:none}
+
+/* 首屏：KUN 字标放大，蔡徐坤三字加一道流光 */
+.hero-name .en{font-size:clamp(30px,3.6vw,52px);letter-spacing:.4em;margin-top:12px;padding-left:2px;-webkit-text-stroke:1.2px rgba(255,214,150,.72)}
+.hero-name .cn{background:linear-gradient(100deg,#FFFBF0 10%,#FFE7B0 32%,#E8BE72 50%,#FFE7B0 68%,#FFFBF0 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kunSheen 8s ease-in-out infinite}
+@keyframes kunSheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-polaroid figcaption{font-family:var(--it);font-style:italic;font-weight:600;font-size:15.5px;letter-spacing:.12em;color:#3E2C12}
+
+/* BGM 黑胶播放器（《迷》— 蔡徐坤） */
+.bgm-widget{
+  position:fixed;left:22px;bottom:20px;z-index:56;display:flex;align-items:center;gap:10px;
+  padding:5px 16px 5px 5px;border-radius:100px;cursor:pointer;text-align:left;
+  background:rgba(14,10,8,.82);border:1px solid rgba(255,222,172,.26);
+  box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,236,196,.08);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
+}
+.bgm-widget:hover{transform:translateY(-3px);border-color:rgba(255,222,172,.55);box-shadow:0 20px 46px rgba(0,0,0,.6),0 0 26px rgba(240,190,88,.18)}
+.bgm-disc{
+  position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 50%,#1b130a 0 17%,transparent 17.5%),repeating-radial-gradient(circle at 50% 50%,#191410 0 1.5px,#0c0a08 1.5px 3.5px),#0b0907;
+  box-shadow:0 0 0 1px rgba(255,222,172,.35),0 6px 16px rgba(0,0,0,.6);
+  animation:bgmSpin 9s linear infinite;animation-play-state:paused;
+}
+.bgm-disc::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,231,176,.5),transparent 18%,transparent 46%,rgba(255,231,176,.32) 58%,transparent 76%);opacity:.55;pointer-events:none}
+.bgm-disc i{
+  position:relative;z-index:1;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+  font-family:var(--serif);font-weight:900;font-size:10px;line-height:1;color:#20160a;
+  background:radial-gradient(circle at 34% 28%,#FFEEC2,#F0BE58 48%,#C08E33 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.bgm-widget.playing .bgm-disc{animation-play-state:running}
+.bgm-meta{display:flex;flex-direction:column;line-height:1.25;white-space:nowrap}
+.bgm-meta b{font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--ink)}
+.bgm-meta small{font-size:10px;letter-spacing:.1em;color:var(--dim);margin-top:2px}
+.bgm-widget.playing .bgm-meta small{color:var(--peach)}
+.bgm-eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:16px;margin-left:2px}
+.bgm-eq i{width:2.5px;height:5px;border-radius:2px;background:var(--grad);opacity:.85;animation:bgmEq 1s ease-in-out infinite;animation-play-state:paused}
+.bgm-eq i:nth-child(2){animation-delay:-.25s}
+.bgm-eq i:nth-child(3){animation-delay:-.5s}
+.bgm-eq i:nth-child(4){animation-delay:-.7s}
+.bgm-widget.playing .bgm-eq i{animation-play-state:running}
+@keyframes bgmSpin{to{transform:rotate(360deg)}}
+@keyframes bgmEq{0%,100%{height:4px}35%{height:15px}65%{height:8px}}
+
+@media (max-width:760px){
+  .bgm-widget{left:auto;right:14px;bottom:84px;padding:7px;gap:0}
+  .bgm-meta,.bgm-eq{display:none}
+  .paper-fab{right:14px;bottom:16px;width:50px;height:50px;font-size:21px}
+}
+@media (max-width:560px){
+  .brand-line{gap:5px}
+  .brand-line em{font-size:11px;letter-spacing:.14em}
+  .brand-txt small{display:none}
+  .hero-name .en{font-size:26px;letter-spacing:.3em;margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-name .cn,.bgm-disc,.bgm-eq i{animation:none}
+}
+
 </style>
 </head>
 <body>
 
 <!-- ============ Loader ============ -->
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-en">CAI XUKUN</div>
-  <div class="loader-cn">正在进入 KUNIVERSE</div>
+  <div class="loader-en">KUN</div>
+  <div class="loader-cn">蔡徐坤 · KUNIVERSE</div>
   <div class="loader-bar"><i></i></div>
 </div>
 
@@ -1110,7 +1179,7 @@ body.lb-lock{overflow:hidden}
 <header class="topbar" id="topbar">
   <a class="brand" href="#home" aria-label="回到顶部">
     <span class="brand-mark">坤</span>
-    <span class="brand-txt">坤坤的 KUNIVERSE<small>KING'S GOLD UNIVERSE</small></span>
+    <span class="brand-txt"><span class="brand-line">蔡徐坤 <em>KUNIVERSE</em></span><small>KING'S GOLD · THE DEADMAN ERA</small></span>
   </a>
   <nav class="nav-links" id="navLinks" aria-label="主导航">
     <a href="#about">关于他</a>
@@ -2279,7 +2348,7 @@ body.lb-lock{overflow:hidden}
           <span class="bc-kicker">HOW TO PLAY · 玩法</span>
           <ul class="wx-tips">
             <li><b>真实图文</b>：动态里的照片和文案都取自他本人微博 @蔡徐坤（2026.02.06–11.13）</li>
-            <li><b>点赞的都是熟人</b>：给坤坤点赞的只有你（唐文阳），还有他在 NINE PERCENT 的队友陈立农、范丞丞、黄明昊、林彦俊、朱正廷、王子异、王琳凯、尤长靖</li>
+            <li><b>点赞的都是熟人</b>：给坤坤点赞的只有你（王娅霓），还有他在 NINE PERCENT 的队友陈立农、范丞丞、黄明昊、林彦俊、朱正廷、王子异、王琳凯、尤长靖</li>
             <li><b>点赞 / 评论</b>：点每条动态右下角的「··」，就可以点赞或给他留言</li>
             <li><b>换封面</b>：点封面右下角的「换封面」，舞台照和造型图一共 5 张</li>
             <li><b>拍一拍</b>：在好友名片里拍拍他，每次回应都不一样</li>
@@ -2562,6 +2631,15 @@ body.lb-lock{overflow:hidden}
 </footer>
 
 <!-- ============ Floating widgets ============ -->
+<audio id="bgm" src="assets/bgm_mi.mp3" loop preload="auto"></audio>
+<button class="bgm-widget" id="bgmBtn" type="button" aria-pressed="false" aria-label="播放或暂停背景音乐《迷》— 蔡徐坤" title="背景音乐 ·《迷》— 蔡徐坤">
+  <span class="bgm-disc" aria-hidden="true"><i>迷</i></span>
+  <span class="bgm-meta">
+    <b>BGM ·《迷》</b>
+    <small id="bgmState">蔡徐坤 · 点我播放</small>
+  </span>
+  <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
 <button class="paper-fab" id="paperFab" type="button" aria-label="随机一句应援语" title="撒一片金粉">💛</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3365,7 +3443,7 @@ body.lb-lock{overflow:hidden}
   const posts = Array.prototype.slice.call(document.querySelectorAll('.wx-post'));
   if (!posts.length) return;
   const KEY = 'cxk_moments_v1';
-  const ME = '唐文阳'; /* 我的名字：点赞和评论里代替「我」显示 */
+  const ME = '王娅霓'; /* 我的名字：点赞和评论里代替「我」显示 */
 
   /* 点赞与评论只来自「我」和他的 NINE PERCENT 队友（陈立农 / 范丞丞 / 黄明昊 / 林彦俊 / 朱正廷 / 王子异 / 王琳凯 / 尤长靖），不出现其他 IKUN */
   const seed = {
@@ -3655,6 +3733,73 @@ body.lb-lock{overflow:hidden}
   showPat(false);
   renderToggles();
   updateStats();
+})();
+
+/* ============================================================
+   14.5 BGM ·《迷》— 进站即听的背景音乐
+   ============================================================ */
+(function () {
+  const audio = document.getElementById('bgm');
+  const btn = document.getElementById('bgmBtn');
+  const stateEl = document.getElementById('bgmState');
+  if (!audio || !btn) return;
+
+  audio.volume = 0.65;                         /* 背景音乐音量：给看文字留一点空间 */
+  let state = 'idle';                          /* idle | playing | paused */
+  let wantPlay = false;                        /* 用户（或自动播放）是否希望音乐在响 */
+
+  function paint() {
+    const playing = state === 'playing';
+    btn.classList.toggle('playing', playing);
+    btn.setAttribute('aria-pressed', String(playing));
+    if (stateEl) {
+      stateEl.textContent = playing ? '蔡徐坤 · 正在播放'
+        : (state === 'paused' ? '蔡徐坤 · 点击继续' : '蔡徐坤 · 点我播放');
+    }
+  }
+
+  function play() {
+    wantPlay = true;
+    let p = null;
+    try { p = audio.play(); } catch (e) { wantPlay = false; return Promise.resolve(false); }
+    if (p && p.then) {
+      return p.then(function () { return true; }).catch(function () { wantPlay = false; return false; });
+    }
+    return Promise.resolve(true);
+  }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (state === 'playing') {
+      wantPlay = false;
+      audio.pause();
+      if (window.showToast) window.showToast('🎵 背景音乐已暂停');
+    } else {
+      play().then(function (ok) {
+        if (ok && state === 'playing' && window.showToast) window.showToast('🎵 正在播放：蔡徐坤《迷》');
+      });
+    }
+  });
+
+  audio.addEventListener('play', function () { state = 'playing'; paint(); });
+  audio.addEventListener('pause', function () { state = 'paused'; paint(); });
+
+  /* 进站先尝试自动播放；被浏览器拦下时，在第一次点击 / 触摸 / 按键时接着放 */
+  function armFirstGesture() {
+    const evs = ['pointerdown', 'touchstart', 'keydown'];
+    function once(e) {
+      if (e.target === btn || btn.contains(e.target)) return;       /* 点播放器自己时交给按钮处理 */
+      if (e.type === 'keydown' && /^(Tab|Shift|Escape|Meta|Control|Alt)$/.test(e.key)) return;
+      evs.forEach(function (t) { document.removeEventListener(t, once, true); });
+      if (!wantPlay && state !== 'paused') play();
+    }
+    evs.forEach(function (t) { document.addEventListener(t, once, true); });
+  }
+
+  function startAuto() { if (!wantPlay && state !== 'paused') play(); }
+  if (document.readyState === 'complete') setTimeout(startAuto, 600);
+  else window.addEventListener('load', function () { setTimeout(startAuto, 600); });
+  armFirstGesture();
 })();
 
 /* ============================================================
