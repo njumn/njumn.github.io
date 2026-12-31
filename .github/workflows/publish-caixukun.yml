@@ -20,16 +20,17 @@ jobs:
         run: |
           set -e
           curl -fL --retry 3 -A "Mozilla/5.0" -e "https://qu.ax/ob6zp" -o site.zip "https://qu.ax/x/ob6zp.zip"
-          rm -rf site_pkg caixukun
-          mkdir site_pkg caixukun
+          rm -rf site_pkg c
+          mkdir site_pkg c
           unzip -q site.zip -d site_pkg
-          cp site_pkg/caixukun-universe.html caixukun/index.html
-          cp -r site_pkg/assets caixukun/assets
-          ls -la caixukun | head -10
+          cp site_pkg/caixukun-universe.html c/index.html
+          cp -r site_pkg/assets c/assets
+          git rm -r -q --ignore-unmatch caixukun
+          ls -la c | head -10
       - name: Commit site
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add caixukun
-          git diff --cached --quiet || git commit -m "Publish 蔡徐坤 · KUNIVERSE"
+          git add c
+          git diff --cached --quiet || git commit -m "Publish 蔡徐坤 · KUNIVERSE → /c/（原 /caixukun/ 迁移）"
           git push
