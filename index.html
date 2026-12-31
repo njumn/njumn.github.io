@@ -845,6 +845,7 @@ body.lb-lock{overflow:hidden}
 .wx-imgs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wx-imgs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wx-imgs.n4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:184px}
+.wx-imgs.n9{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wx-imgs img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;background:#241F21;cursor:zoom-in}
 .wx-imgs.n1 img{aspect-ratio:4/3.2}
 .wx-meta{position:relative;display:flex;align-items:center;gap:10px;min-height:22px}
@@ -942,6 +943,72 @@ body.lb-lock{overflow:hidden}
   .wx-ava-lg{width:64px;height:64px;border-radius:13px}
   .wx-card{padding:18px 16px;border-radius:20px}
   .bond-stats b{font-size:18px}
+}
+
+/* Platforms · 全网平台 */
+.plat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plat-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:22px 22px 20px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,240,230,.06),rgba(255,240,230,.015));transition:transform .45s var(--ease),border-color .35s,box-shadow .45s}
+.plat-card::before{content:"";position:absolute;right:-54px;top:-54px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--pc,rgba(255,138,69,.26)),transparent 68%);opacity:.62;pointer-events:none;transition:opacity .4s,transform .6s var(--ease)}
+.plat-card:hover{transform:translateY(-5px);border-color:rgba(255,170,130,.5);box-shadow:0 26px 50px rgba(0,0,0,.4)}
+.plat-card:hover::before{opacity:1;transform:scale(1.08)}
+.plat-card.weibo{--pc:rgba(255,130,0,.34);--pbrand:#FF9E3D}
+.plat-card.xhs{--pc:rgba(255,36,66,.30);--pbrand:#FF5C78}
+.plat-card.ig{--pc:rgba(190,80,220,.30);--pbrand:#E28BFF}
+.plat-card.douyin{--pc:rgba(37,244,238,.22);--pbrand:#6FF2EC}
+.plat-card.kuaishou{--pc:rgba(255,78,18,.30);--pbrand:#FF7E55}
+.plat-card.netease{--pc:rgba(194,12,12,.30);--pbrand:#FF6B6B}
+.plat-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.plat-ico{flex-shrink:0;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:0;color:#1B0B08;background:linear-gradient(135deg,var(--pbrand),rgba(255,255,255,.75));box-shadow:0 10px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.plat-card.ig .plat-ico{font-family:var(--en);font-size:16px;letter-spacing:.02em;color:#fff;background:linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7)}
+.plat-card.douyin .plat-ico{color:#0B0B0F;background:linear-gradient(45deg,#25F4EE,#fff 48%,#FE2C55)}
+.plat-id{min-width:0;flex:1}
+.plat-id h3{margin:0;font-family:var(--serif);font-weight:900;font-size:20px;line-height:1.25;letter-spacing:.03em}
+.plat-id h3 small{display:block;font-family:var(--en);font-weight:600;font-size:9.5px;letter-spacing:.28em;color:var(--dim);margin-bottom:3px}
+.plat-handle{display:block;margin-top:2px;font-size:11.5px;letter-spacing:.02em;color:var(--peach);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plat-flag{flex-shrink:0;align-self:flex-start;padding:4px 9px;border-radius:100px;font-size:10.5px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);background:rgba(255,240,230,.03)}
+.plat-desc{position:relative;z-index:1;margin:0;font-size:13px;line-height:1.8;color:var(--muted);font-weight:300}
+.plat-stats{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px 8px}
+.plat-stats span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 10px;border-radius:10px;border:1px solid rgba(255,214,190,.11);background:rgba(255,240,230,.03);font-size:10.5px;letter-spacing:.03em;color:var(--dim)}
+.plat-stats b{font-family:var(--en);font-weight:600;font-size:12px;color:var(--ink);letter-spacing:.02em}
+.plat-new{position:relative;z-index:1;margin:0;padding:9px 12px;border-radius:12px;border:1px dashed rgba(255,170,130,.3);background:rgba(255,138,69,.06);font-size:12px;line-height:1.7;color:var(--muted)}
+.plat-new em{font-style:normal;display:inline-block;margin-right:7px;padding:1px 6px;border-radius:4px;font-size:10px;letter-spacing:.08em;color:#2A0D08;background:var(--grad)}
+.plat-actions{position:relative;z-index:1;display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.plat-actions .btn{padding:10px 16px;font-size:12.5px;border-radius:14px;flex:1 1 auto;justify-content:center}
+.plat-copy{flex-shrink:0;padding:10px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,240,230,.04);color:var(--muted);font-size:12px;letter-spacing:.03em;transition:all .3s var(--ease);white-space:nowrap}
+.plat-copy:hover{border-color:rgba(255,170,130,.55);color:var(--ink);background:rgba(255,138,69,.12)}
+.plat-copy.copied{border-color:rgba(123,224,168,.6);color:#9BF0C0;background:rgba(76,196,125,.14)}
+/* platform gallery */
+.plat-gal-block{margin-top:clamp(38px,4.5vw,56px)}
+.plat-gal-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px;margin-bottom:22px}
+.plat-gal-head h3{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(20px,2.2vw,27px);letter-spacing:.05em}
+.plat-gal-head h3 small{display:block;margin-bottom:7px;font-family:var(--en);font-weight:600;font-size:10px;letter-spacing:.3em;color:var(--orange)}
+.plat-gal-head p{margin:0;font-size:12px;letter-spacing:.03em;color:var(--dim)}
+.plat-gal-group + .plat-gal-group{margin-top:26px}
+.plat-gal-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.plat-gal-title h4{margin:0;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.04em}
+.plat-gal-title h4 b{font-family:var(--en);font-weight:600;font-size:14px;color:var(--peach);margin-left:4px}
+.plat-gal-title a{margin-left:auto;font-size:12px;color:var(--peach);border-bottom:1px dashed rgba(255,180,140,.45);padding-bottom:2px}
+.plat-gal-title a:hover{color:#fff}
+.plat-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.plat-dot.xhs{background:#FF2442;box-shadow:0 0 12px rgba(255,36,66,.7)}
+.plat-dot.ig{background:linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7);box-shadow:0 0 12px rgba(238,42,123,.6)}
+.plat-shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.plat-shot{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#120A0C;aspect-ratio:1/1}
+.plat-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;cursor:zoom-in;transition:transform .8s var(--ease),filter .5s}
+.plat-shot:hover img{transform:scale(1.08);filter:saturate(1.08)}
+.plat-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(10,6,7,.55));opacity:0;transition:opacity .35s}
+.plat-shot:hover::after{opacity:1}
+@media (max-width:1100px){
+  .plat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plat-shots{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .plat-shots{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .plat-grid{grid-template-columns:1fr}
+  .plat-shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .plat-flag{display:none}
 }
 
 /* ============================================================
@@ -1052,6 +1119,7 @@ body.lb-lock{overflow:hidden}
     <a href="#moments">朋友圈</a>
     <a href="#scholar">学者</a>
     <a href="#fans">小纸团</a>
+    <a href="#platforms">平台</a>
   </nav>
   <div class="top-actions">
     <button class="light-pill" data-light type="button">✦ 点亮灯海</button>
@@ -1072,6 +1140,7 @@ body.lb-lock{overflow:hidden}
   <a href="#moments" data-label="恩仔的朋友圈"></a>
   <a href="#scholar" data-label="十级学者"></a>
   <a href="#fans" data-label="小纸团基地"></a>
+  <a href="#platforms" data-label="全网平台"></a>
 </aside>
 
 <main>
@@ -1157,7 +1226,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">一颗叫<em>穆祉丞</em>的星球</h2>
         <p class="sec-sub">从重庆的练习室，到万人合唱的舞台，再到国际电影节的红毯——先把这颗星球的基本参数，认真地读一遍。</p>
       </div>
-      <span class="sec-count">Profile · 01 / 10</span>
+      <span class="sec-count">Profile · 01 / 11</span>
     </header>
 
     <div class="about-grid">
@@ -1250,7 +1319,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">把每个阶段的自己，<em>都写进歌里</em></h2>
         <p class="sec-sub">从第一支个人单曲《Holiday》出发，他在旋律里留下了一条清晰的成长轨迹。按下唱针，让唱片转起来。</p>
       </div>
-      <span class="sec-count">Discography · 02 / 10</span>
+      <span class="sec-count">Discography · 02 / 11</span>
     </header>
 
     <div class="music-top">
@@ -1354,7 +1423,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">灯亮起的那一刻，<em>宇宙才是他的</em></h2>
         <p class="sec-sub">从「自由」到「局部宇宙」，每一场直拍都是一颗被点亮的星。挑几个最舍不得快进的瞬间，再多看一遍。</p>
       </div>
-      <span class="sec-count">Live & Focus · 03 / 10</span>
+      <span class="sec-count">Live & Focus · 03 / 11</span>
     </header>
 
     <figure class="stage-feature reveal">
@@ -1468,7 +1537,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">镜头之外是少年，<em>镜头之内是角色</em></h2>
         <p class="sec-sub">他说自己是会把情绪「存档」的体验派。电影、综艺、个人频道——换一个屏幕，继续认识穆祉丞。</p>
       </div>
-      <span class="sec-count">Screen Works · 04 / 10</span>
+      <span class="sec-count">Screen Works · 04 / 11</span>
     </header>
 
     <article class="film-card reveal">
@@ -1541,7 +1610,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">从红毯到 T 台，<em>少年锋芒正盛</em></h2>
         <p class="sec-sub">18 岁首登戛纳红毯，19 岁走上巴黎欧莱雅大秀 T 台。镜头偏爱有故事的脸，品牌信任有分量的名字。</p>
       </div>
-      <span class="sec-count">Editorial · 05 / 10</span>
+      <span class="sec-count">Editorial · 05 / 11</span>
     </header>
 
     <div class="fashion-grid">
@@ -1624,7 +1693,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">从「自由」出发，<em>降落「局部宇宙」</em></h2>
         <p class="sec-sub">第一场个人演唱会在重庆开唱；一年之后，他把舞台搬进了更大的场馆。这是属于穆祉丞和小纸团的航线图。</p>
       </div>
-      <span class="sec-count">Live Tour · 06 / 10</span>
+      <span class="sec-count">Live Tour · 06 / 11</span>
     </header>
 
     <div class="tour-grid">
@@ -1716,7 +1785,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">小纸团的<em>快乐制造机</em></h2>
         <p class="sec-sub">三件会玩的小工具：亲手打一块发光灯牌、给恩仔的猫「面团」投喂小鱼干、再测一测你是哪一种小纸团。</p>
       </div>
-      <span class="sec-count">Fan Workshop · 07 / 10</span>
+      <span class="sec-count">Fan Workshop · 07 / 11</span>
     </header>
 
     <div class="workshop-grid">
@@ -1810,7 +1879,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">假装是恩仔的<em>微信好友</em></h2>
         <p class="sec-sub">打开手机，刷一刷他的朋友圈：照片和文案都来自他本人微博 @TF_ING穆祉丞MUA 的公开动态。点个赞、留条评论、拍一拍他，再顺手换一张封面——这一次，你就站在离他最近的那一格。</p>
       </div>
-      <span class="sec-count">WeChat Moments · 08 / 10</span>
+      <span class="sec-count">WeChat Moments · 08 / 11</span>
     </header>
 
     <div class="moments-layout">
@@ -1884,6 +1953,39 @@ body.lb-lock{overflow:hidden}
                   </div>
                 </article>
 
+                <!-- p7 · 12.30 落日 -->
+                <article class="wx-post" data-post="p7">
+                  <img class="wx-ava" src="assets/wx_avatar.jpg" alt="穆祉丞微信头像">
+                  <div class="wx-body">
+                    <div class="wx-name">kkkimi</div>
+                    <p class="wx-text">🌄 #朝朝穆穆#</p>
+                    <div class="wx-imgs n9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_1.jpg" alt="12.30 微博 · 落日与花束 1/9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_2.jpg" alt="12.30 微博 · 落日与花束 2/9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_3.jpg" alt="12.30 微博 · 落日与花束 3/9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_4.jpg" alt="12.30 微博 · 落日与花束拼图 4/9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_5.jpg" alt="12.30 微博 · 落日与花束 5/9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_6.jpg" alt="12.30 微博 · 月夜侧影拼图 6/9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_7.jpg" alt="12.30 微博 · 落日与花束 7/9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_8.jpg" alt="12.30 微博 · 月夜侧影 8/9">
+                      <img loading="lazy" src="assets/wx_wb_sunset_9.jpg" alt="12.30 微博 · 草地坐姿 9/9">
+                    </div>
+                    <div class="wx-meta">
+                      <span class="wx-when">12月30日 22:36</span>
+                      <button class="wx-more" type="button" aria-label="给这条朋友圈点赞或评论" aria-expanded="false">··</button>
+                      <div class="wx-pop" hidden>
+                        <button class="wx-pop-like" type="button">♡ 赞</button>
+                        <button class="wx-pop-cmt" type="button">💬 评论</button>
+                      </div>
+                    </div>
+                    <div class="wx-social" hidden></div>
+                    <form class="wx-cmt-form" hidden>
+                      <input type="text" maxlength="60" placeholder="说点什么…" aria-label="评论内容">
+                      <button type="submit">发送</button>
+                    </form>
+                  </div>
+                </article>
+
                 <!-- p1 -->
                 <article class="wx-post" data-post="p1">
                   <img class="wx-ava" src="assets/wx_avatar.jpg" alt="穆祉丞微信头像">
@@ -1896,6 +1998,72 @@ body.lb-lock{overflow:hidden}
                     </div>
                     <div class="wx-meta">
                       <span class="wx-when">12月22日 00:07</span>
+                      <button class="wx-more" type="button" aria-label="给这条朋友圈点赞或评论" aria-expanded="false">··</button>
+                      <div class="wx-pop" hidden>
+                        <button class="wx-pop-like" type="button">♡ 赞</button>
+                        <button class="wx-pop-cmt" type="button">💬 评论</button>
+                      </div>
+                    </div>
+                    <div class="wx-social" hidden></div>
+                    <form class="wx-cmt-form" hidden>
+                      <input type="text" maxlength="60" placeholder="说点什么…" aria-label="评论内容">
+                      <button type="submit">发送</button>
+                    </form>
+                  </div>
+                </article>
+
+                <!-- p8 · 12.10 亚米亚米 -->
+                <article class="wx-post" data-post="p8">
+                  <img class="wx-ava" src="assets/wx_avatar.jpg" alt="穆祉丞微信头像">
+                  <div class="wx-body">
+                    <div class="wx-name">kkkimi</div>
+                    <p class="wx-text">亚米亚米 #朝朝穆穆#</p>
+                    <div class="wx-imgs n9">
+                      <img loading="lazy" src="assets/wx_wb_yami_1.jpg" alt="12.10 微博 · 黄色针织马甲写真 1/9">
+                      <img loading="lazy" src="assets/wx_wb_yami_2.jpg" alt="12.10 微博 · 黄色针织马甲写真 2/9">
+                      <img loading="lazy" src="assets/wx_wb_yami_3.jpg" alt="12.10 微博 · 黄色针织马甲写真 3/9">
+                      <img loading="lazy" src="assets/wx_wb_yami_4.jpg" alt="12.10 微博 · 黄色针织马甲写真 4/9">
+                      <img loading="lazy" src="assets/wx_wb_yami_5.jpg" alt="12.10 微博 · 黄色针织马甲写真 5/9">
+                      <img loading="lazy" src="assets/wx_wb_yami_6.jpg" alt="12.10 微博 · 黄色针织马甲写真 6/9">
+                      <img loading="lazy" src="assets/wx_wb_yami_7.jpg" alt="12.10 微博 · 黄色针织马甲写真 7/9">
+                      <img loading="lazy" src="assets/wx_wb_yami_8.jpg" alt="12.10 微博 · 黄色针织马甲写真 8/9">
+                      <img loading="lazy" src="assets/wx_wb_yami_9.jpg" alt="12.10 微博 · 黄色针织马甲写真 9/9">
+                    </div>
+                    <div class="wx-meta">
+                      <span class="wx-when">12月10日 22:43</span>
+                      <button class="wx-more" type="button" aria-label="给这条朋友圈点赞或评论" aria-expanded="false">··</button>
+                      <div class="wx-pop" hidden>
+                        <button class="wx-pop-like" type="button">♡ 赞</button>
+                        <button class="wx-pop-cmt" type="button">💬 评论</button>
+                      </div>
+                    </div>
+                    <div class="wx-social" hidden></div>
+                    <form class="wx-cmt-form" hidden>
+                      <input type="text" maxlength="60" placeholder="说点什么…" aria-label="评论内容">
+                      <button type="submit">发送</button>
+                    </form>
+                  </div>
+                </article>
+
+                <!-- p9 · 12.03 不写文案也行吧 -->
+                <article class="wx-post" data-post="p9">
+                  <img class="wx-ava" src="assets/wx_avatar.jpg" alt="穆祉丞微信头像">
+                  <div class="wx-body">
+                    <div class="wx-name">kkkimi</div>
+                    <p class="wx-text">不写文案也行吧 😁 #朝朝穆穆#</p>
+                    <div class="wx-imgs n9">
+                      <img loading="lazy" src="assets/wx_wb_suit_1.jpg" alt="12.03 微博 · 黑西装写真 1/9">
+                      <img loading="lazy" src="assets/wx_wb_suit_2.jpg" alt="12.03 微博 · 黑西装写真 2/9">
+                      <img loading="lazy" src="assets/wx_wb_suit_3.jpg" alt="12.03 微博 · 黑西装写真 3/9">
+                      <img loading="lazy" src="assets/wx_wb_suit_4.jpg" alt="12.03 微博 · 黑西装侧影 4/9">
+                      <img loading="lazy" src="assets/wx_wb_suit_5.jpg" alt="12.03 微博 · 黑西装写真 5/9">
+                      <img loading="lazy" src="assets/wx_wb_suit_6.jpg" alt="12.03 微博 · 黑西装写真 6/9">
+                      <img loading="lazy" src="assets/wx_wb_suit_7.jpg" alt="12.03 微博 · 黑西装白衬衫 7/9">
+                      <img loading="lazy" src="assets/wx_wb_suit_8.jpg" alt="12.03 微博 · 黑西装白衬衫 8/9">
+                      <img loading="lazy" src="assets/wx_wb_suit_9.jpg" alt="12.03 微博 · 黑西装白衬衫 9/9">
+                    </div>
+                    <div class="wx-meta">
+                      <span class="wx-when">12月3日 21:08</span>
                       <button class="wx-more" type="button" aria-label="给这条朋友圈点赞或评论" aria-expanded="false">··</button>
                       <div class="wx-pop" hidden>
                         <button class="wx-pop-like" type="button">♡ 赞</button>
@@ -2048,7 +2216,7 @@ body.lb-lock{overflow:hidden}
               </div>
               <div class="wx-end">— 已经看到这里啦 —</div>
             </div>
-            <div class="wx-scroll-hint" id="wxScrollHint" aria-hidden="true">↕ 上滑，还有 6 条朋友圈</div>
+            <div class="wx-scroll-hint" id="wxScrollHint" aria-hidden="true">↕ 上滑，还有 9 条朋友圈</div>
             <div class="wx-homebar" aria-hidden="true"></div>
           </div>
         </div>
@@ -2071,6 +2239,7 @@ body.lb-lock{overflow:hidden}
           <div class="f-rows">
             <div class="f-row"><span>朋友权限</span><b>朋友圈 · 全部可见</b></div>
             <div class="f-row"><span>来源</span><b>局部宇宙 · 小纸团</b></div>
+            <div class="f-row"><span>最近地点</span><b>北京 · 出差中</b></div>
             <div class="f-row"><span>认识恩仔</span><b>第 <i id="wxDays">0</i> 天</b></div>
           </div>
           <div class="f-toggles">
@@ -2104,7 +2273,7 @@ body.lb-lock{overflow:hidden}
         <article class="wx-card tips reveal" style="--d:.16s">
           <span class="bc-kicker">HOW TO PLAY · 玩法</span>
           <ul class="wx-tips">
-            <li><b>真实图文</b>：动态里的照片和文案都取自他本人微博 @TF_ING穆祉丞MUA（2026.10.31–12.22）</li>
+            <li><b>真实图文</b>：动态里的照片和文案都取自他本人微博 @TF_ING穆祉丞MUA（2026.10.31–12.30）</li>
             <li><b>点赞的都是熟人</b>：给恩仔点赞的只有你（唐文阳），还有他的同事张峻豪、余宇涵、邓佳鑫、童禹坤</li>
             <li><b>点赞 / 评论</b>：点每条动态右下角的「··」，就可以点赞或给他留言</li>
             <li><b>换封面</b>：点封面右下角的「换封面」，企鹅和舞台照一共 5 张</li>
@@ -2131,7 +2300,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">穆祉丞<em>十级学者</em>挑战</h2>
         <p class="sec-sub">10 道题，从生日、应援色到电影角色和出道厂牌——看看你是刚降落的路人粉，还是把恩仔资料背得滚瓜烂熟的资深小纸团。</p>
       </div>
-      <span class="sec-count">Scholar Test · 09 / 10</span>
+      <span class="sec-count">Scholar Test · 09 / 11</span>
     </header>
 
     <div class="scholar-grid">
@@ -2185,7 +2354,7 @@ body.lb-lock{overflow:hidden}
         <h2 class="sec-title">橙粉色举起来，<em>我们就都在</em></h2>
         <p class="sec-sub">他说「橙粉色举起来」，于是每一场演出，台下都有一片橙粉色的海。这里是小纸团的地盘：领一张应援色卡，点一次灯海，再留一张小纸条。</p>
       </div>
-      <span class="sec-count">Fan Zone · 10 / 10</span>
+      <span class="sec-count">Fan Zone · 10 / 11</span>
     </header>
 
     <div class="fan-grid">
@@ -2224,6 +2393,176 @@ body.lb-lock{overflow:hidden}
   </div>
 </section>
 
+<!-- ============================================================
+     PLATFORMS / 全网平台
+     ============================================================ -->
+<section id="platforms" class="section">
+  <div class="glow-a"></div><div class="glow-b"></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-idx" aria-hidden="true">11</span>
+      <div class="sec-titles">
+        <p class="sec-kicker">Social Atlas · 全网平台</p>
+        <h2 class="sec-title">他的每一面，<em>都在这些平台</em></h2>
+        <p class="sec-sub">微博是官方主阵地，小红书收着 18 宫格与生活碎片，Instagram 是 2026 年新开的海外窗口，还有抖音、快手和网易云音乐。收藏这张平台地图，随时去他的主页看看。</p>
+      </div>
+      <span class="sec-count">Platforms · 11 / 11</span>
+    </header>
+
+    <div class="plat-grid">
+      <!-- 微博 -->
+      <article class="plat-card weibo reveal">
+        <div class="plat-top">
+          <span class="plat-ico" aria-hidden="true">微</span>
+          <div class="plat-id"><h3>微博<small>WEIBO</small></h3><span class="plat-handle">@TF_ING穆祉丞MUA</span></div>
+          <span class="plat-flag">主阵地</span>
+        </div>
+        <p class="plat-desc">官方动态第一现场：写真、行程、舞台记录，还有每一次认真写下的长文。</p>
+        <div class="plat-stats"><span><b>560.4万</b>粉丝</span><span><b>975</b>微博</span><span><b>7646393680</b>UID</span></div>
+        <p class="plat-new"><em>最新</em>12.31 11:16 · 「2027，也要天天开心，续订幸福！」</p>
+        <div class="plat-actions">
+          <a class="btn primary" href="https://weibo.com/u/7646393680" target="_blank" rel="noopener noreferrer">去微博看看 ↗</a>
+          <button class="plat-copy" type="button" data-copy="TF_ING穆祉丞MUA">复制账号</button>
+        </div>
+      </article>
+
+      <!-- 小红书 -->
+      <article class="plat-card xhs reveal" style="--d:.06s">
+        <div class="plat-top">
+          <span class="plat-ico" aria-hidden="true">书</span>
+          <div class="plat-id"><h3>小红书<small>REDNOTE</small></h3><span class="plat-handle">穆祉丞 · 小红书号 11520831408</span></div>
+          <span class="plat-flag">生活碎片</span>
+        </div>
+        <p class="plat-desc">18 宫格拍立得、穿搭自拍与日常随记，最松弛的恩仔都藏在这里。</p>
+        <div class="plat-stats"><span><b>2025.05.20</b>入驻</span><span><b>11520831408</b>小红书号</span></div>
+        <p class="plat-new"><em>最新</em>12.20 更新图文 18P · 穆祉丞图片集锦</p>
+        <div class="plat-actions">
+          <a class="btn primary" href="https://www.xiaohongshu.com/search_result?keyword=%E7%A9%86%E7%A5%89%E4%B8%9E" target="_blank" rel="noopener noreferrer">去小红书找他 ↗</a>
+          <button class="plat-copy" type="button" data-copy="11520831408">复制小红书号</button>
+        </div>
+      </article>
+
+      <!-- Instagram -->
+      <article class="plat-card ig reveal" style="--d:.12s">
+        <div class="plat-top">
+          <span class="plat-ico" aria-hidden="true">IG</span>
+          <div class="plat-id"><h3>Instagram<small>OVERSEAS</small></h3><span class="plat-handle">@muzh1ch3ng</span></div>
+          <span class="plat-flag">海外营业</span>
+        </div>
+        <p class="plat-desc">2026.11.14 开通的海外窗口：落日胶片、九宫格大片和 emoji 文案。</p>
+        <div class="plat-stats"><span><b>2026.11.14</b>开通</span><span><b>12P</b>最新更新</span></div>
+        <p class="plat-new"><em>最新</em>12.31 00:07 · 更新 12P「⛰️💐」</p>
+        <div class="plat-actions">
+          <a class="btn primary" href="https://www.instagram.com/muzh1ch3ng/" target="_blank" rel="noopener noreferrer">去 Instagram 看看 ↗</a>
+          <button class="plat-copy" type="button" data-copy="muzh1ch3ng">复制账号</button>
+        </div>
+      </article>
+
+      <!-- 抖音 -->
+      <article class="plat-card douyin reveal" style="--d:.06s">
+        <div class="plat-top">
+          <span class="plat-ico" aria-hidden="true">抖</span>
+          <div class="plat-id"><h3>抖音<small>DOUYIN</small></h3><span class="plat-handle">抖音号 76285570570</span></div>
+          <span class="plat-flag">短视频</span>
+        </div>
+        <p class="plat-desc">手势舞、生日纪录和日常小视频，「19🎂unlock」就藏在这里。</p>
+        <div class="plat-stats"><span><b>91</b>作品</span><span><b>8508.5万</b>获赞</span><span><b>76285570570</b>抖音号</span></div>
+        <div class="plat-actions">
+          <a class="btn primary" href="https://www.douyin.com/search/%E7%A9%86%E7%A5%89%E4%B8%9E?type=user" target="_blank" rel="noopener noreferrer">去抖音找他 ↗</a>
+          <button class="plat-copy" type="button" data-copy="76285570570">复制抖音号</button>
+        </div>
+      </article>
+
+      <!-- 快手 -->
+      <article class="plat-card kuaishou reveal" style="--d:.12s">
+        <div class="plat-top">
+          <span class="plat-ico" aria-hidden="true">快</span>
+          <div class="plat-id"><h3>快手<small>KUAISHOU</small></h3><span class="plat-handle">快手号 4788601131</span></div>
+          <span class="plat-flag">音乐直播</span>
+        </div>
+        <p class="plat-desc">「巡乐环游记」音乐直播与快手专属营业，偶尔掉落限定舞台。</p>
+        <div class="plat-stats"><span><b>4788601131</b>快手号</span><span><b>音乐现场</b>直播 / 短视频</span></div>
+        <div class="plat-actions">
+          <a class="btn primary" href="https://www.kuaishou.com/search/video?searchKey=%E7%A9%86%E7%A5%89%E4%B8%9E" target="_blank" rel="noopener noreferrer">去快手找他 ↗</a>
+          <button class="plat-copy" type="button" data-copy="4788601131">复制快手号</button>
+        </div>
+      </article>
+
+      <!-- 网易云音乐 -->
+      <article class="plat-card netease reveal" style="--d:.18s">
+        <div class="plat-top">
+          <span class="plat-ico" aria-hidden="true">♪</span>
+          <div class="plat-id"><h3>网易云音乐<small>NETEASE CLOUD MUSIC</small></h3><span class="plat-handle">歌手 · 穆祉丞</span></div>
+          <span class="plat-flag">听歌入口</span>
+        </div>
+        <p class="plat-desc">《阴天也会有烦恼吗》《Holiday》…… 戴上耳机，听他唱给世界的情歌。</p>
+        <div class="plat-stats"><span><b>歌手页</b>单曲 · OST</span><span><b>51253492</b>歌手 ID</span></div>
+        <div class="plat-actions">
+          <a class="btn primary" href="https://music.163.com/#/artist?id=51253492" target="_blank" rel="noopener noreferrer">去网易云听歌 ↗</a>
+          <button class="plat-copy" type="button" data-copy="https://music.163.com/#/artist?id=51253492">复制链接</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="plat-gal-block reveal">
+      <div class="plat-gal-head">
+        <h3><small>FRESH DROP · 最新平台图集</small>12 月末，来自小红书和 Instagram 的新图</h3>
+        <p>点击任意一张就能放大查看，和前面的相册一样支持左右切换。</p>
+      </div>
+
+      <div class="plat-gal-group">
+        <div class="plat-gal-title">
+          <span class="plat-dot xhs" aria-hidden="true"></span>
+          <h4>小红书 · 2026.12.20 更新 <b>18P</b></h4>
+          <a href="https://www.xiaohongshu.com/search_result?keyword=%E7%A9%86%E7%A5%89%E4%B8%9E" target="_blank" rel="noopener noreferrer">去小红书搜他 ↗</a>
+        </div>
+        <div class="plat-shots">
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_1.jpg" alt="小红书 12.20 更新 · 棕色毛绒外套近距离自拍 1/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_2.jpg" alt="小红书 12.20 更新 · 棕色毛绒外套侧坐 2/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_3.jpg" alt="小红书 12.20 更新 · 棕色毛绒外套低头侧影 3/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_4.jpg" alt="小红书 12.20 更新 · 红色卫衣全身照 4/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_5.jpg" alt="小红书 12.20 更新 · 红色卫衣靠墙 5/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_6.jpg" alt="小红书 12.20 更新 · 红色卫衣近照 6/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_7.jpg" alt="小红书 12.20 更新 · 棕色毛绒外套正脸自拍 7/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_8.jpg" alt="小红书 12.20 更新 · 红色连帽卫衣低头 8/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_9.jpg" alt="小红书 12.20 更新 · 红色连帽卫衣正脸 9/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_10.jpg" alt="小红书 12.20 更新 · 黑西装蹲姿 10/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_11.jpg" alt="小红书 12.20 更新 · 红色连帽卫衣半身 11/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_12.jpg" alt="小红书 12.20 更新 · 红黑格纹外套对镜自拍 12/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_13.jpg" alt="小红书 12.20 更新 · 红黑格纹外套对镜自拍 13/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_14.jpg" alt="小红书 12.20 更新 · 棕色毛绒外套特写 14/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_15.jpg" alt="小红书 12.20 更新 · 棕色毛绒外套自拍 15/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_16.jpg" alt="小红书 12.20 更新 · 黑西装侧影拼图 16/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_17.jpg" alt="小红书 12.20 更新 · 红黑格纹外套自拍 17/18"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_xhs_18.jpg" alt="小红书 12.20 更新 · 黑西装看书 18/18"></figure>
+        </div>
+      </div>
+
+      <div class="plat-gal-group">
+        <div class="plat-gal-title">
+          <span class="plat-dot ig" aria-hidden="true"></span>
+          <h4>Instagram · 2026.12.31 更新 <b>12P</b></h4>
+          <a href="https://www.instagram.com/muzh1ch3ng/" target="_blank" rel="noopener noreferrer">去 Instagram 看原帖 ↗</a>
+        </div>
+        <div class="plat-shots">
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_1.jpg" alt="Instagram 12.31 更新 · 草地月夜侧影 1/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_2.jpg" alt="Instagram 12.31 更新 · 落日花束近照 2/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_3.jpg" alt="Instagram 12.31 更新 · 低头看花束 3/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_4.jpg" alt="Instagram 12.31 更新 · 月夜草地远景 4/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_5.jpg" alt="Instagram 12.31 更新 · 山野花束 5/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_6.jpg" alt="Instagram 12.31 更新 · 夜色侧影 6/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_7.jpg" alt="Instagram 12.31 更新 · 草地坐姿 7/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_8.jpg" alt="Instagram 12.31 更新 · 草地坐姿 8/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_9.jpg" alt="Instagram 12.31 更新 · 落日花束正面 9/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_10.jpg" alt="Instagram 12.31 更新 · 月夜侧脸 10/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_11.jpg" alt="Instagram 12.31 更新 · 肩扛花束 11/12"></figure>
+          <figure class="plat-shot"><img loading="lazy" src="assets/plat_ig_12.jpg" alt="Instagram 12.31 更新 · 草地抱膝坐 12/12"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- ============ Footer ============ -->
@@ -2235,7 +2574,9 @@ body.lb-lock{overflow:hidden}
         <p class="footer-motto">谢谢你来过他的<em>局部宇宙</em>。<br>下一次灯亮，我们橙粉色见。</p>
         <div class="footer-links">
           <a href="https://music.163.com/#/artist?id=51253492" target="_blank" rel="noopener noreferrer">网易云音乐 · 穆祉丞 ↗</a>
-          <span>微博 · @TF_ING穆祉丞MUA</span>
+          <a href="https://weibo.com/u/7646393680" target="_blank" rel="noopener noreferrer">微博 · @TF_ING穆祉丞MUA ↗</a>
+          <a href="https://www.instagram.com/muzh1ch3ng/" target="_blank" rel="noopener noreferrer">Instagram · @muzh1ch3ng ↗</a>
+          <a href="#platforms">全部平台 ↑</a>
           <a href="#home">回到顶部 ↑</a>
         </div>
       </div>
@@ -2704,7 +3045,7 @@ body.lb-lock{overflow:hidden}
   const btnClose = document.getElementById('lbClose');
   const btnPrev = document.getElementById('lbPrev');
   const btnNext = document.getElementById('lbNext');
-  const selector = '.about-photo img, .candid-card img, .stage-feature img, .stage-item img, .film-visual img, .variety-card.has-img img, .fashion-card img, .hero-portal img, .wx-imgs img';
+  const selector = '.about-photo img, .candid-card img, .stage-feature img, .stage-item img, .film-visual img, .variety-card.has-img img, .fashion-card img, .hero-portal img, .wx-imgs img, .plat-shot img';
   const nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
   let idx = 0;
 
@@ -3068,7 +3409,13 @@ body.lb-lock{overflow:hidden}
     p5: { likes: ['张峻豪', '邓佳鑫', '余宇涵'],
           comments: [['张峻豪', '这组森林照，电影感拉满。'], ['邓佳鑫', '「一回头就会想要留下」，写得真好。']] },
     p6: { likes: ['余宇涵', '童禹坤', '邓佳鑫'],
-          comments: [['童禹坤', '比利时游记追更成功！白衬衫很适合你。'], ['余宇涵', '下一站游记什么时候发？蹲！']] }
+          comments: [['童禹坤', '比利时游记追更成功！白衬衫很适合你。'], ['余宇涵', '下一站游记什么时候发？蹲！']] },
+    p7: { likes: ['张峻豪', '余宇涵', '邓佳鑫', '童禹坤'],
+          comments: [['余宇涵', '这组落日氛围感绝了🌄'], ['邓佳鑫', '花和晚霞都刚刚好。']] },
+    p8: { likes: ['张峻豪', '邓佳鑫', '童禹坤'],
+          comments: [['张峻豪', '亚米亚米，看饿了。'], ['童禹坤', '给我留一口！']] },
+    p9: { likes: ['余宇涵', '童禹坤', '邓佳鑫', '张峻豪'],
+          comments: [['余宇涵', '不用文案，帅就够了。'], ['张峻豪', '黑西装这组可以，收了。']] }
   };
   const pats = [
     '你拍了拍穆祉丞的猫「面团」，面团懒懒地喵了一声。',
@@ -3339,6 +3686,45 @@ body.lb-lock{overflow:hidden}
   showPat(false);
   renderToggles();
   updateStats();
+})();
+
+/* ============================================================
+   15. Platform copy buttons（复制平台账号 / 链接）
+   ============================================================ */
+(function () {
+  const btns = document.querySelectorAll('.plat-copy');
+  if (!btns.length) return;
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function (resolve, reject) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = t;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const t = btn.getAttribute('data-copy') || '';
+      const old = btn.textContent;
+      copyText(t).then(function () {
+        if (window.showToast) window.showToast('📋 已复制：' + t);
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+      }).catch(function () {
+        if (window.showToast) window.showToast('复制失败，请手动复制：' + t);
+      });
+    });
+  });
 })();
 </script>
 </body>
